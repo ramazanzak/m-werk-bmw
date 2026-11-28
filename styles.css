@@ -484,20 +484,27 @@ main {
   }
 }
 
-/* Sticky Scroll Spotlight Reveal */
+/* Spotlight Reveal (auto-plays on enter, no wheel cranking needed) */
 .reveal {
   position: relative;
-  height: 175vh;
+  height: 100svh;
+  min-height: 620px;
   padding: 0;
-  background: #0b0b0b;
+  background: #000000;
   z-index: 1;
-  overflow: visible !important;
+}
+
+.reveal::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, #0b0b0b 0%, transparent 14%, transparent 86%, #0b0b0b 100%);
 }
 
 .reveal-pin {
-  position: sticky;
-  top: 0;
-  height: 100svh;
+  position: relative;
+  height: 100%;
   overflow: hidden;
   display: grid;
   place-items: center;
@@ -511,15 +518,25 @@ main {
   width: auto;
   max-width: none;
   transform: translateX(-50%);
-  opacity: calc(0.15 + var(--rp, 0) * 0.85);
-  filter: brightness(calc(0.4 + var(--rp, 0) * 0.6));
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
+  opacity: 0;
+  filter: brightness(0.1);
+  transition:
+    opacity 1.5s cubic-bezier(0.22, 1, 0.36, 1) 0.35s,
+    filter 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
+}
+
+.reveal.is-shown .spot {
+  opacity: 1;
+  filter: brightness(1);
 }
 
 .ghost-big {
   position: absolute;
   top: 50%;
   left: 50%;
-  transform: translate(-50%, -50%) scale(calc(0.9 + var(--rp, 0) * 0.15));
+  transform: translate(-50%, -50%) scale(0.88);
   font-family: 'Montserrat', sans-serif;
   font-weight: 700;
   font-size: min(26vw, 220px);
@@ -527,8 +544,16 @@ main {
   line-height: 1;
   white-space: nowrap;
   color: transparent;
-  -webkit-text-stroke: 1px rgba(255, 255, 255, calc(0.04 + var(--rp, 0) * 0.11));
-  opacity: calc(var(--rp, 0) * 1.2);
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.14);
+  opacity: 0;
+  transition:
+    opacity 1.4s ease 0.75s,
+    transform 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.75s;
+}
+
+.reveal.is-shown .ghost-big {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1.04);
 }
 
 .emblem {
@@ -536,21 +561,39 @@ main {
   width: min(54vw, 260px);
   height: auto;
   margin-top: -6vh;
-  transform: scale(calc(0.58 + var(--rp, 0) * 0.42)) rotate(calc((1 - var(--rp, 0)) * -24deg));
-  filter: blur(calc((1 - var(--rp, 0)) * 12px)) drop-shadow(0 20px 40px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 calc(var(--rp, 0) * 28px) rgba(212, 176, 106, 0.22));
-  opacity: calc(var(--rp, 0) * 1.6);
+  transform: scale(0.54) rotate(-28deg);
+  filter: blur(16px) drop-shadow(0 20px 40px rgba(0, 0, 0, 0.95));
+  opacity: 0;
+  transition:
+    opacity 1.3s ease 0.85s,
+    transform 1.7s cubic-bezier(0.22, 1, 0.36, 1) 0.85s,
+    filter 1.5s ease 0.85s;
+}
+
+.reveal.is-shown .emblem {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+  filter: blur(0) drop-shadow(0 20px 40px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 28px rgba(212, 176, 106, 0.24));
 }
 
 .reveal-txt {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 22vh;
+  bottom: 20vh;
   text-shadow: 0 2px 16px #000, 0 0 30px #000;
   text-align: center;
   padding: 0 16px;
-  opacity: calc((var(--rp, 0) - 0.52) * 3);
-  transform: translateY(calc((1 - var(--rp, 0)) * 28px));
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 1.1s ease 1.4s,
+    transform 1.1s cubic-bezier(0.22, 1, 0.36, 1) 1.4s;
+}
+
+.reveal.is-shown .reveal-txt {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .reveal-txt b {
@@ -1376,10 +1419,22 @@ footer {
   .hero-bg img,
   .hero-top > *,
   .hero-bottom > *,
-  .hint {
+  .hint,
+  .reveal .spot,
+  .reveal .ghost-big,
+  .reveal .emblem,
+  .reveal .reveal-txt {
     animation: none !important;
-    opacity: 1;
-    transform: none;
+    transition: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+  }
+  .reveal .ghost-big {
+    transform: translate(-50%, -50%) !important;
+  }
+  .reveal .spot {
+    transform: translateX(-50%) !important;
   }
   .fl svg {
     animation: none;

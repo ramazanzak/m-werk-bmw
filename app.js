@@ -458,16 +458,22 @@
     const y = scrollY;
     root.style.setProperty('--hp', Math.min(1, Math.max(0, y / vh)).toFixed(3));
     const r = rev.getBoundingClientRect();
-    const span = Math.max(1, rev.offsetHeight - vh);
-    const rp = Math.min(1, Math.max(0, -r.top / (span * 0.8)));
-    root.style.setProperty('--rp', rp.toFixed(3));
+    if (r.top < vh * 0.55) rev.classList.add('is-shown');
     hdr.classList.toggle('solid', y > vh * 0.55);
-    fl.style.opacity = rev.getBoundingClientRect().bottom < vh ? 1 : 0;
+    fl.style.opacity = r.bottom < vh * 1.1 ? 1 : 0;
     const H = vh + 240;
     items.forEach((it) => {
       const pos = (((it.base * H - y * it.depth * 0.3) % H) + H) % H - 120;
       it.el.style.transform = `translate3d(0,${pos.toFixed(1)}px,0)`;
     });
+  }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) rev.classList.add('is-shown');
+      },
+      { threshold: 0.42 }
+    ).observe(rev);
   }
   addEventListener(
     'scroll',
