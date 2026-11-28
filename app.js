@@ -458,7 +458,11 @@
     const y = scrollY;
     root.style.setProperty('--hp', Math.min(1, Math.max(0, y / vh)).toFixed(3));
     const r = rev.getBoundingClientRect();
-    if (r.top < vh * 0.55) rev.classList.add('is-shown');
+    if (r.bottom <= 0 || r.top >= vh) {
+      rev.classList.remove('is-shown');
+    } else if (r.top < vh * 0.88 && r.bottom > vh * 0.12) {
+      rev.classList.add('is-shown');
+    }
     hdr.classList.toggle('solid', y > vh * 0.55);
     fl.style.opacity = r.bottom < vh * 1.1 ? 1 : 0;
     const H = vh + 240;
@@ -470,9 +474,11 @@
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(
       (entries) => {
-        if (entries.some((e) => e.isIntersecting)) rev.classList.add('is-shown');
+        entries.forEach((e) => {
+          rev.classList.toggle('is-shown', e.isIntersecting);
+        });
       },
-      { threshold: 0.42 }
+      { threshold: 0.08 }
     ).observe(rev);
   }
   addEventListener(
