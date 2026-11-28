@@ -5,33 +5,6 @@ const CHASSIS_INFO = {
   G05: 'Кузов G05 · BMW X5 M50i · N63 4.4L V8',
 };
 
-const HOTSPOT_DATA = {
-  brakes: {
-    code: 'OEM 34 11 2 284 901',
-    title: 'Тормозная система M Carbon',
-    desc: 'Карбон-керамические диски 400 мм и 6-поршневые суппорты для трека и города.',
-    price: 'от 42 800 ₽',
-  },
-  engine: {
-    code: 'OEM 11 65 8 091 472',
-    title: 'Двигатель и турбонаддув',
-    desc: 'Турбокомпрессоры TwinPower, интеркулеры, свечи и комплекты ТО для моторов S58 и B58.',
-    price: 'от 18 500 ₽',
-  },
-  wheels: {
-    code: 'OEM 36 11 8 093 838',
-    title: 'Кованые диски и подвеска',
-    desc: 'Лёгкие кованые диски 826M и адаптивные стойки M Adaptive с завода BMW AG.',
-    price: 'от 54 000 ₽',
-  },
-  exhaust: {
-    code: 'OEM 18 30 8 092 310',
-    title: 'Выхлоп и карбон кузова',
-    desc: 'Титановые банки M Performance, заслонки выхлопа и сплиттеры из сухого карбона.',
-    price: 'от 36 900 ₽',
-  },
-};
-
 const PARTS = [
   {
     id: 'brk-1',
@@ -170,11 +143,6 @@ const els = {
   heroChassisLabel: document.getElementById('heroChassisLabel'),
   heroChassisPills: document.getElementById('heroChassisPills'),
   hotspots: document.getElementById('hotspots'),
-  inspectorCode: document.getElementById('inspectorCode'),
-  inspectorTitle: document.getElementById('inspectorTitle'),
-  inspectorDesc: document.getElementById('inspectorDesc'),
-  inspectorPrice: document.getElementById('inspectorPrice'),
-  inspectorFilterBtn: document.getElementById('inspectorFilterBtn'),
   globalSearch: document.getElementById('globalSearch'),
   catalogBody: document.getElementById('catalogBody'),
   catalogCounter: document.getElementById('catalogCounter'),
@@ -190,21 +158,10 @@ const els = {
   checkoutMsg: document.getElementById('checkoutMsg'),
 };
 
-let activeHotspot = 'brakes';
-
 function setHotspot(key) {
-  activeHotspot = key;
-  const info = HOTSPOT_DATA[key];
-  if (!info) return;
-
   els.hotspots.querySelectorAll('.hotspot').forEach((btn) => {
     btn.classList.toggle('is-active', btn.dataset.part === key);
   });
-
-  els.inspectorCode.textContent = info.code;
-  els.inspectorTitle.textContent = info.title;
-  els.inspectorDesc.textContent = info.desc;
-  els.inspectorPrice.textContent = info.price;
 }
 
 function setChassisFilter(chassis) {
@@ -363,11 +320,9 @@ if (!prefersReducedMotion) {
 els.hotspots.addEventListener('click', (e) => {
   const btn = e.target.closest('.hotspot');
   if (!btn) return;
-  setHotspot(btn.dataset.part);
-});
-
-els.inspectorFilterBtn.addEventListener('click', () => {
-  setCategoryFilter(activeHotspot);
+  const part = btn.dataset.part;
+  setHotspot(part);
+  setCategoryFilter(part);
   document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
 });
 
