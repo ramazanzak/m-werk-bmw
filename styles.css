@@ -344,7 +344,7 @@ main {
   inset: 0;
   background:
     linear-gradient(90deg, rgba(11, 11, 11, 0.88) 0%, rgba(11, 11, 11, 0.48) 26%, rgba(11, 11, 11, 0) 50%),
-    linear-gradient(180deg, rgba(11, 11, 11, 0.88) 0%, rgba(11, 11, 11, 0.25) 20%, rgba(11, 11, 11, 0) 38%, rgba(11, 11, 11, 0) 68%, rgba(11, 11, 11, 0.78) 86%, #0b0b0b 100%),
+    linear-gradient(180deg, rgba(11, 11, 11, 0.88) 0%, rgba(11, 11, 11, 0.25) 20%, rgba(11, 11, 11, 0) 38%, rgba(11, 11, 11, 0) 58%, rgba(11, 12, 14, 0.84) 86%, #0b0c0e 100%),
     rgba(11, 11, 11, calc(var(--hp, 0) * 0.85));
 }
 
@@ -495,8 +495,19 @@ main {
   height: 100svh;
   min-height: 620px;
   padding: 0;
-  background: #000000;
+  background: radial-gradient(65% 58% at 50% 52%, #181b20 0%, #0e1014 55%, #0b0c0e 100%);
   z-index: 1;
+}
+
+.reveal::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  z-index: 2;
+  background: linear-gradient(90deg, transparent 8%, rgba(212, 176, 106, 0.28) 50%, transparent 92%);
 }
 
 .reveal::after {
@@ -504,7 +515,7 @@ main {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(180deg, #0b0b0b 0%, transparent 14%, transparent 86%, #0b0b0b 100%);
+  background: linear-gradient(180deg, #0b0c0e 0%, transparent 18%, transparent 84%, #0b0b0b 100%);
 }
 
 .reveal-pin {
@@ -523,8 +534,9 @@ main {
   width: auto;
   max-width: none;
   transform: translateX(-50%);
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
+  mix-blend-mode: screen;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 88%, transparent 100%);
   opacity: 0;
   filter: brightness(0.1);
   transition:
