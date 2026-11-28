@@ -1,8 +1,15 @@
 const CHASSIS_INFO = {
-  G82: 'Кузов G82 · BMW M4 Competition · S58 3.0L',
+  G82: 'Кузов G82 · BMW M4 Competition · Isle of Man Green',
   G30: 'Кузов G30 · BMW 540i xDrive · B58 3.0L',
   F30: 'Кузов F30 · BMW 335i / 340i · N55 / B58',
   G05: 'Кузов G05 · BMW X5 M50i · N63 4.4L V8',
+};
+
+const CAT_LABELS = {
+  brakes: 'Тормозная система',
+  engine: 'Турбо и ДВС',
+  wheels: 'Диски и подвеска',
+  exhaust: 'Выхлоп и кузов',
 };
 
 const PARTS = [
@@ -147,6 +154,7 @@ const els = {
   catalogBody: document.getElementById('catalogBody'),
   catalogCounter: document.getElementById('catalogCounter'),
   catalogEmpty: document.getElementById('catalogEmpty'),
+  resetFiltersBtn: document.getElementById('resetFiltersBtn'),
   cartToggle: document.getElementById('cartToggle'),
   cartCount: document.getElementById('cartCount'),
   cartDrawer: document.getElementById('cartDrawer'),
@@ -195,6 +203,7 @@ function renderCatalog() {
 
   els.catalogCounter.textContent = `${filtered.length} позиций`;
   els.catalogEmpty.hidden = filtered.length > 0;
+  els.resetFiltersBtn.hidden = state.chassis === 'ALL' && state.category === 'ALL' && !q;
 
   els.catalogBody.innerHTML = filtered
     .map(
@@ -203,7 +212,11 @@ function renderCatalog() {
         <td class="mono-code">${item.oem}</td>
         <td>
           <div class="part-cell-name">${item.name}</div>
-          <div class="part-cell-brand">${item.brand}</div>
+          <div class="part-cell-meta">
+            <span class="cat-badge">${CAT_LABELS[item.category]}</span>
+            <span>·</span>
+            <span>${item.brand}</span>
+          </div>
         </td>
         <td>
           <div class="compat-list">
@@ -289,7 +302,7 @@ function toggleCart(open) {
   els.drawerBackdrop.hidden = !open;
 }
 
-/* Subtle 3D Studio Camera Depth on Hero & Part Cards */
+/* Subtle 3D Studio Camera Depth & Card Specular Reflection */
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (!prefersReducedMotion) {
   const heroSection = document.querySelector('.hero');
@@ -306,8 +319,12 @@ if (!prefersReducedMotion) {
   document.querySelectorAll('[data-tilt]').forEach((card) => {
     card.addEventListener('pointermove', (e) => {
       const r = card.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5;
-      const y = (e.clientY - r.top) / r.height - 0.5;
+      const px = ((e.clientX - r.left) / r.width) * 100;
+      const py = ((e.clientY - r.top) / r.height) * 100;
+      card.style.setProperty('--mx', `${px}%`);
+      card.style.setProperty('--my', `${py}%`);
+      const x = px / 100 - 0.5;
+      const y = py / 100 - 0.5;
       card.style.transform = `perspective(900px) rotateY(${x * 5}deg) rotateX(${-y * 5}deg)`;
     });
     card.addEventListener('pointerleave', () => {
@@ -337,6 +354,13 @@ els.heroChassisPills.addEventListener('click', (e) => {
   setChassisFilter(ch);
 });
 
+els.resetFiltersBtn.addEventListener('click', () => {
+  state.search = '';
+  els.globalSearch.value = '';
+  setChassisFilter('ALL');
+  setCategoryFilter('ALL');
+});
+
 document.querySelectorAll('[data-chassis-filter]').forEach((btn) => {
   btn.addEventListener('click', () => setChassisFilter(btn.dataset.chassisFilter));
 });
@@ -357,11 +381,12 @@ document.addEventListener('click', (e) => {
   const addBtn = e.target.closest('.add-cart-btn, .add-featured');
   if (addBtn) {
     addToCart(addBtn.dataset.id);
-    const original = addBtn.textContent;
-    addBtn.textContent = 'Добавлено';
+    addBtn.textContent = '✓ Добавлено';
+    addBtn.classList.add('is-added');
     setTimeout(() => {
-      addBtn.textContent = original;
-    }, 900);
+      addBtn.textContent = 'В корзину';
+      addBtn.classList.remove('is-added');
+    }, 950);
   }
 
   const qtyBtn = e.target.closest('[data-qty]');
@@ -378,7 +403,7 @@ els.checkoutBtn.addEventListener('click', () => {
   const orderId = Math.floor(1040 + Math.random() * 8900);
   state.cart = [];
   renderCart();
-  els.checkoutMsg.textContent = `Заказ #MW-${orderId} оформлен. Менеджер свяжется для подтверждения OEM-совместимости.`;
+  els.checkoutMsg.textContent = `Заказ #MW-${orderId} оформлен (демо-режим).`;
   els.checkoutMsg.hidden = false;
 });
 

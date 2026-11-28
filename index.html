@@ -48,13 +48,13 @@
   </header>
 
   <main id="top">
-    <!-- Hero Scene with BMW -->
+    <!-- Hero Scene with Isle of Man Green BMW -->
     <section class="hero" aria-label="Главный экран с автомобилем BMW">
       <div class="hero-stage" id="heroStage">
         <div class="hero-media" id="heroMedia">
           <img
             src="assets/bmw-hero.jpg"
-            alt="BMW M4 Competition в тёмной студии"
+            alt="BMW M4 Competition Isle of Man Green на бронзовых дисках"
             class="hero-car-img"
             width="1600"
             height="900"
@@ -62,9 +62,9 @@
           />
           <div class="hero-vignette" aria-hidden="true"></div>
 
-          <!-- Interactive 3D Hotspots on the BMW -->
+          <!-- Interactive Hotspots aligned on the green BMW -->
           <div class="hotspots" id="hotspots" aria-label="Интерактивные узлы BMW">
-            <button class="hotspot is-active" type="button" data-part="brakes" style="left: 69%; top: 69%;" aria-label="Тормозная система M Carbon">
+            <button class="hotspot is-active" type="button" data-part="brakes" style="left: 72.5%; top: 61%;" aria-label="Тормозная система M Carbon">
               <span class="hotspot-dot"></span>
               <span class="hotspot-tag">
                 <span class="hotspot-code">34 11</span>
@@ -72,7 +72,7 @@
               </span>
             </button>
 
-            <button class="hotspot" type="button" data-part="engine" style="left: 55%; top: 49%;" aria-label="Двигатель и турбонаддув">
+            <button class="hotspot" type="button" data-part="engine" style="left: 56%; top: 44%;" aria-label="Двигатель и турбонаддув">
               <span class="hotspot-dot"></span>
               <span class="hotspot-tag">
                 <span class="hotspot-code">11 65</span>
@@ -80,7 +80,7 @@
               </span>
             </button>
 
-            <button class="hotspot hotspot-left" type="button" data-part="wheels" style="left: 91%; top: 64%;" aria-label="Кованые диски и подвеска">
+            <button class="hotspot hotspot-left" type="button" data-part="wheels" style="left: 90.5%; top: 58.5%;" aria-label="Кованые диски и подвеска">
               <span class="hotspot-dot"></span>
               <span class="hotspot-tag">
                 <span class="hotspot-code">36 11</span>
@@ -88,7 +88,7 @@
               </span>
             </button>
 
-            <button class="hotspot hotspot-left" type="button" data-part="exhaust" style="left: 84%; top: 51%;" aria-label="Выхлоп и карбон кузова">
+            <button class="hotspot hotspot-left" type="button" data-part="exhaust" style="left: 84.5%; top: 44.5%;" aria-label="Выхлоп и карбон кузова">
               <span class="hotspot-dot"></span>
               <span class="hotspot-tag">
                 <span class="hotspot-code">18 30</span>
@@ -101,10 +101,10 @@
 
       <div class="container hero-content">
         <div class="hero-copy">
-          <p class="hero-kicker" id="heroChassisLabel">Кузов G82 · BMW M4 Competition · S58 3.0L</p>
+          <p class="hero-kicker" id="heroChassisLabel">Кузов G82 · BMW M4 Competition · Isle of Man Green</p>
           <h1 class="hero-title">Оригинальные запчасти для вашего BMW</h1>
           <p class="hero-sub">
-            Нажмите на любой узел автомобиля справа, чтобы подобрать OEM-детали, или выберите серию и кузов из наличия на складе.
+            Нажмите на любой узел на кузове справа, чтобы подобрать OEM-детали, или отфильтруйте каталог по серии автомобиля.
           </p>
 
           <div class="chassis-pills" id="heroChassisPills" role="tablist" aria-label="Выбор кузова BMW">
@@ -135,16 +135,21 @@
 
         <div class="showcase-grid">
           <article class="part-3d-card" data-tilt data-category="brakes">
+            <div class="part-3d-top">
+              <span class="mono-code">OEM 34 11 8 092 114</span>
+              <span class="stock-dot">4 шт.</span>
+            </div>
             <div class="part-3d-media">
               <img src="assets/part-brakes.jpg" alt="Карбон-керамический тормозной диск с 6-поршневым суппортом" loading="lazy" />
             </div>
             <div class="part-3d-body">
-              <div class="part-meta-row">
-                <span class="mono-code">34 11 8 092 114</span>
-                <span class="stock-dot">4 шт.</span>
-              </div>
               <h3 class="part-3d-title">Тормозной комплект M Carbon Ceramic</h3>
-              <p class="part-3d-sub">Передняя ось 400×38 мм · G80 / G82 / G83</p>
+              <p class="part-3d-sub">Передняя ось · суппорты Satin Bronze</p>
+              <div class="part-specs">
+                <span class="spec-chip">400×38 мм</span>
+                <span class="spec-chip">6 поршней</span>
+                <span class="spec-chip">G80 / G82</span>
+              </div>
               <div class="part-3d-foot">
                 <span class="price">246 000 ₽</span>
                 <button class="btn btn-secondary btn-sm add-featured" type="button" data-id="brk-1">В корзину</button>
@@ -153,16 +158,21 @@
           </article>
 
           <article class="part-3d-card" data-tilt data-category="wheels">
+            <div class="part-3d-top">
+              <span class="mono-code">OEM 36 11 8 093 838</span>
+              <span class="stock-dot">6 шт.</span>
+            </div>
             <div class="part-3d-media">
               <img src="assets/part-wheel.jpg" alt="Кованый легкосплавный диск BMW M Style 826M" loading="lazy" />
             </div>
             <div class="part-3d-body">
-              <div class="part-meta-row">
-                <span class="mono-code">36 11 8 093 838</span>
-                <span class="stock-dot">6 шт.</span>
-              </div>
               <h3 class="part-3d-title">Кованый диск M Double-Spoke 826M</h3>
-              <p class="part-3d-sub">20×10.5J ET20 · Satin Gunmetal · G82 / G80</p>
+              <p class="part-3d-sub">Ковка BMW M · сниженная неподрессоренная масса</p>
+              <div class="part-specs">
+                <span class="spec-chip">20×10.5J</span>
+                <span class="spec-chip">ET20</span>
+                <span class="spec-chip">G80 / G82</span>
+              </div>
               <div class="part-3d-foot">
                 <span class="price">118 400 ₽</span>
                 <button class="btn btn-secondary btn-sm add-featured" type="button" data-id="whl-1">В корзину</button>
@@ -171,16 +181,21 @@
           </article>
 
           <article class="part-3d-card" data-tilt data-category="engine">
+            <div class="part-3d-top">
+              <span class="mono-code">OEM 11 65 8 091 472</span>
+              <span class="stock-dot">2 шт.</span>
+            </div>
             <div class="part-3d-media">
               <img src="assets/part-turbo.jpg" alt="Турбокомпрессор TwinPower Turbo для двигателя S58 и B58" loading="lazy" />
             </div>
             <div class="part-3d-body">
-              <div class="part-meta-row">
-                <span class="mono-code">11 65 8 091 472</span>
-                <span class="stock-dot">2 шт.</span>
-              </div>
               <h3 class="part-3d-title">Турбокомпрессор M TwinPower S58</h3>
-              <p class="part-3d-sub">Оригинал BMW AG · Гарантия 24 месяца</p>
+              <p class="part-3d-sub">Оригинал BMW AG · в сборе с актуатором</p>
+              <div class="part-specs">
+                <span class="spec-chip">Twin-Scroll</span>
+                <span class="spec-chip">S58 3.0L</span>
+                <span class="spec-chip">24 мес.</span>
+              </div>
               <div class="part-3d-foot">
                 <span class="price">189 900 ₽</span>
                 <button class="btn btn-secondary btn-sm add-featured" type="button" data-id="eng-1">В корзину</button>
@@ -199,10 +214,13 @@
             <p class="section-meta">Склад и OEM-подбор</p>
             <h2 class="section-title">Каталог запчастей BMW</h2>
           </div>
-          <span class="catalog-counter" id="catalogCounter">12 позиций</span>
+          <div class="catalog-head-right">
+            <span class="catalog-counter" id="catalogCounter">12 позиций</span>
+            <button class="reset-filters-btn" id="resetFiltersBtn" type="button" hidden>Сбросить</button>
+          </div>
         </div>
 
-        <div class="filter-bar">
+        <div class="catalog-toolbar">
           <div class="filter-group" role="group" aria-label="Фильтр по кузову">
             <button class="filter-chip is-active" type="button" data-chassis-filter="ALL">Все кузова</button>
             <button class="filter-chip" type="button" data-chassis-filter="G82">G82 M4</button>
@@ -225,8 +243,8 @@
             <thead>
               <tr>
                 <th>OEM-артикул</th>
-                <th>Деталь и производитель</th>
-                <th>Совместимость</th>
+                <th>Деталь и узел</th>
+                <th>Кузова</th>
                 <th>Наличие</th>
                 <th class="num-col">Цена</th>
                 <th class="action-col"></th>
@@ -235,7 +253,7 @@
             <tbody id="catalogBody"></tbody>
           </table>
           <div id="catalogEmpty" class="catalog-empty" hidden>
-            По выбранным фильтрам запчасти не найдены. Сбросьте фильтр или измените запрос.
+            По выбранным фильтрам запчасти не найдены. Нажмите «Сбросить» или измените запрос.
           </div>
         </div>
       </div>
