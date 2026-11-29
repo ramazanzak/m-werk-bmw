@@ -313,52 +313,23 @@ main {
 .hero-bg {
   position: absolute;
   inset: 0;
-  display: grid;
-  place-items: center;
   background: #0b0b0b;
   transform: scale(calc(1 + var(--hp, 0) * 0.06));
-  transform-origin: 50% 50%;
+  transform-origin: 50% 52%;
 }
 
-.hero-bg::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse 64% 11% at 50% 71%, rgba(175, 188, 194, 0.15) 0%, rgba(125, 136, 142, 0.07) 48%, transparent 80%),
-    radial-gradient(ellipse 32% 24% at 14% 53%, rgba(220, 228, 232, 0.14) 0%, rgba(190, 200, 206, 0.05) 45%, transparent 74%),
-    radial-gradient(ellipse 26% 19% at 28% 48%, rgba(220, 228, 232, 0.08) 0%, transparent 70%),
-    radial-gradient(ellipse 34% 25% at 86% 49%, rgba(220, 228, 232, 0.15) 0%, rgba(190, 200, 206, 0.06) 45%, transparent 74%),
-    radial-gradient(ellipse 26% 18% at 72% 55%, rgba(220, 228, 232, 0.08) 0%, transparent 70%);
-}
-
-.hero-car-wrap {
-  position: relative;
-  width: min(94vw, 1340px, 160vh);
-}
-
-.hero-car-wrap::after {
-  content: "";
-  position: absolute;
-  inset: -2px;
-  pointer-events: none;
-  background:
-    linear-gradient(180deg, #0b0b0b 0%, rgba(11, 11, 11, 0.35) 10%, transparent 22%, transparent 82%, rgba(11, 11, 11, 0.6) 93%, #0b0b0b 100%),
-    linear-gradient(90deg, #0b0b0b 0%, rgba(11, 11, 11, 0.35) 6%, transparent 15%, transparent 85%, rgba(11, 11, 11, 0.35) 94%, #0b0b0b 100%);
-}
-
-.hero-car-wrap img {
+.hero-bg img {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 52%;
   display: block;
   animation: emerge 2.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
 @media (max-width: 768px) {
-  .hero-car-wrap {
-    width: 100vw;
+  .hero-bg img {
+    object-position: 46% 52%;
   }
 }
 
@@ -371,7 +342,7 @@ main {
     filter: brightness(0.45) contrast(1.15) blur(1.5px);
   }
   100% {
-    filter: brightness(1.05) contrast(1.07) blur(0);
+    filter: brightness(1) contrast(1.04) blur(0);
     transform: scale(1);
   }
 }
@@ -380,8 +351,8 @@ main {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(11, 11, 11, 0.65) 0%, rgba(11, 11, 11, 0.28) 20%, rgba(11, 11, 11, 0) 40%),
-    linear-gradient(180deg, rgba(11, 11, 11, 0.72) 0%, rgba(11, 11, 11, 0.14) 18%, rgba(11, 11, 11, 0) 32%, rgba(11, 11, 11, 0) 74%, rgba(11, 12, 14, 0.68) 90%, #0b0c0e 100%),
+    linear-gradient(90deg, rgba(11, 11, 11, 0.56) 0%, rgba(11, 11, 11, 0.22) 22%, rgba(11, 11, 11, 0) 42%),
+    linear-gradient(180deg, rgba(11, 11, 11, 0.52) 0%, rgba(11, 11, 11, 0.1) 16%, rgba(11, 11, 11, 0) 30%, rgba(11, 11, 11, 0) 76%, rgba(11, 12, 14, 0.55) 90%, #0b0c0e 100%),
     rgba(11, 11, 11, calc(var(--hp, 0) * 0.85));
 }
 
