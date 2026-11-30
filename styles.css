@@ -313,33 +313,24 @@ main {
 .hero-bg {
   position: absolute;
   inset: 0;
-  display: grid;
-  place-items: center;
   background: #0b0b0b;
   transform: scale(calc(1 + var(--hp, 0) * 0.06));
-  transform-origin: 50% 50%;
+  transform-origin: 50% 52%;
 }
 
-.hero-frame {
-  position: relative;
-  width: min(100vw, 1024px);
-}
-
-.hero-frame::after {
-  content: "";
-  position: absolute;
-  inset: -2px;
-  pointer-events: none;
-  background:
-    linear-gradient(180deg, #0b0b0b 0%, rgba(11, 11, 11, 0.55) 5%, transparent 15%, transparent 82%, rgba(11, 12, 14, 0.6) 94%, #0b0c0e 100%),
-    linear-gradient(90deg, #0b0b0b 0%, rgba(11, 11, 11, 0.55) 5%, transparent 16%, transparent 84%, rgba(11, 11, 11, 0.55) 95%, #0b0b0b 100%);
-}
-
-.hero-frame img {
+.hero-bg img {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 52%;
   display: block;
   animation: emerge 2s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@media (max-width: 768px) {
+  .hero-bg img {
+    object-position: 46% 52%;
+  }
 }
 
 @keyframes emerge {
@@ -357,8 +348,8 @@ main {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(11, 11, 11, 0.48) 0%, rgba(11, 11, 11, 0.16) 20%, rgba(11, 11, 11, 0) 38%),
-    linear-gradient(180deg, rgba(11, 11, 11, 0.42) 0%, rgba(11, 11, 11, 0) 18%, rgba(11, 11, 11, 0) 84%, #0b0c0e 100%),
+    linear-gradient(90deg, rgba(11, 11, 11, 0.62) 0%, rgba(11, 11, 11, 0.25) 22%, rgba(11, 11, 11, 0) 44%),
+    linear-gradient(180deg, rgba(11, 11, 11, 0.68) 0%, rgba(11, 11, 11, 0.16) 16%, rgba(11, 11, 11, 0) 30%, rgba(11, 11, 11, 0) 68%, rgba(11, 12, 14, 0.38) 82%, rgba(11, 12, 14, 0.78) 92%, #0b0c0e 100%),
     rgba(11, 11, 11, calc(var(--hp, 0) * 0.85));
 }
 
