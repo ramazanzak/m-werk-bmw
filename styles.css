@@ -320,6 +320,17 @@ main {
   transform-origin: 50% 50%;
 }
 
+.hero-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 30% 22% at 14% 62%, rgba(205, 214, 220, 0.14) 0%, rgba(175, 185, 192, 0.05) 45%, transparent 78%),
+    radial-gradient(ellipse 32% 24% at 86% 60%, rgba(205, 214, 220, 0.15) 0%, rgba(175, 185, 192, 0.05) 45%, transparent 78%);
+}
+
 .hero-ambient {
   position: absolute;
   inset: 0;
@@ -327,8 +338,8 @@ main {
   height: 100%;
   object-fit: cover;
   object-position: 50% 52%;
-  filter: blur(44px) brightness(0.52) saturate(1.05);
-  transform: scale(1.12);
+  filter: blur(72px) brightness(0.4) saturate(0.25);
+  transform: scale(1.2);
   pointer-events: none;
 }
 
@@ -337,12 +348,12 @@ main {
   z-index: 1;
   width: min(82vw, 1320px, 144vh);
   -webkit-mask-image:
-    linear-gradient(90deg, transparent 1%, rgba(0, 0, 0, 0.5) 7%, #000 16%, #000 84%, rgba(0, 0, 0, 0.5) 93%, transparent 99%),
-    linear-gradient(180deg, transparent 1%, rgba(0, 0, 0, 0.5) 7%, #000 17%, #000 82%, rgba(0, 0, 0, 0.5) 92%, transparent 99%);
+    linear-gradient(90deg, transparent 0.5%, rgba(0, 0, 0, 0.06) 4%, rgba(0, 0, 0, 0.26) 8%, rgba(0, 0, 0, 0.6) 12%, rgba(0, 0, 0, 0.88) 16%, #000 20%, #000 79%, rgba(0, 0, 0, 0.88) 84%, rgba(0, 0, 0, 0.58) 89%, rgba(0, 0, 0, 0.24) 94%, rgba(0, 0, 0, 0.06) 97.5%, transparent 99.5%),
+    linear-gradient(180deg, transparent 0.5%, rgba(0, 0, 0, 0.1) 5%, rgba(0, 0, 0, 0.38) 10%, rgba(0, 0, 0, 0.75) 15%, #000 20%, #000 76%, rgba(0, 0, 0, 0.78) 82%, rgba(0, 0, 0, 0.42) 88%, rgba(0, 0, 0, 0.12) 94%, transparent 99.5%);
   -webkit-mask-composite: source-in;
   mask-image:
-    linear-gradient(90deg, transparent 1%, rgba(0, 0, 0, 0.5) 7%, #000 16%, #000 84%, rgba(0, 0, 0, 0.5) 93%, transparent 99%),
-    linear-gradient(180deg, transparent 1%, rgba(0, 0, 0, 0.5) 7%, #000 17%, #000 82%, rgba(0, 0, 0, 0.5) 92%, transparent 99%);
+    linear-gradient(90deg, transparent 0.5%, rgba(0, 0, 0, 0.06) 4%, rgba(0, 0, 0, 0.26) 8%, rgba(0, 0, 0, 0.6) 12%, rgba(0, 0, 0, 0.88) 16%, #000 20%, #000 79%, rgba(0, 0, 0, 0.88) 84%, rgba(0, 0, 0, 0.58) 89%, rgba(0, 0, 0, 0.24) 94%, rgba(0, 0, 0, 0.06) 97.5%, transparent 99.5%),
+    linear-gradient(180deg, transparent 0.5%, rgba(0, 0, 0, 0.1) 5%, rgba(0, 0, 0, 0.38) 10%, rgba(0, 0, 0, 0.75) 15%, #000 20%, #000 76%, rgba(0, 0, 0, 0.78) 82%, rgba(0, 0, 0, 0.42) 88%, rgba(0, 0, 0, 0.12) 94%, transparent 99.5%);
   mask-composite: intersect;
 }
 
