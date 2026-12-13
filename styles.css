@@ -327,8 +327,8 @@ main {
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 30% 22% at 14% 62%, rgba(205, 214, 220, 0.14) 0%, rgba(175, 185, 192, 0.05) 45%, transparent 78%),
-    radial-gradient(ellipse 32% 24% at 86% 60%, rgba(205, 214, 220, 0.15) 0%, rgba(175, 185, 192, 0.05) 45%, transparent 78%);
+    radial-gradient(ellipse 30% 22% at 14% 62%, rgba(205, 214, 220, 0.19) 0%, rgba(175, 185, 192, 0.05) 45%, transparent 78%),
+    radial-gradient(ellipse 32% 24% at 86% 60%, rgba(205, 214, 220, 0.21) 0%, rgba(175, 185, 192, 0.05) 45%, transparent 78%);
 }
 
 .hero-ambient {
@@ -346,7 +346,8 @@ main {
 .hero-car-stage {
   position: relative;
   z-index: 1;
-  width: min(82vw, 1320px, 144vh);
+  width: min(85vw, 1360px, 148vh);
+  filter: contrast(1.055) saturate(1.1) brightness(1.035);
   -webkit-mask-image:
     linear-gradient(90deg, transparent 0.5%, rgba(0, 0, 0, 0.06) 4%, rgba(0, 0, 0, 0.26) 8%, rgba(0, 0, 0, 0.6) 12%, rgba(0, 0, 0, 0.88) 16%, #000 20%, #000 79%, rgba(0, 0, 0, 0.88) 84%, rgba(0, 0, 0, 0.58) 89%, rgba(0, 0, 0, 0.24) 94%, rgba(0, 0, 0, 0.06) 97.5%, transparent 99.5%),
     linear-gradient(180deg, transparent 0.5%, rgba(0, 0, 0, 0.1) 5%, rgba(0, 0, 0, 0.38) 10%, rgba(0, 0, 0, 0.75) 15%, #000 20%, #000 76%, rgba(0, 0, 0, 0.78) 82%, rgba(0, 0, 0, 0.42) 88%, rgba(0, 0, 0, 0.12) 94%, transparent 99.5%);
@@ -355,6 +356,34 @@ main {
     linear-gradient(90deg, transparent 0.5%, rgba(0, 0, 0, 0.06) 4%, rgba(0, 0, 0, 0.26) 8%, rgba(0, 0, 0, 0.6) 12%, rgba(0, 0, 0, 0.88) 16%, #000 20%, #000 79%, rgba(0, 0, 0, 0.88) 84%, rgba(0, 0, 0, 0.58) 89%, rgba(0, 0, 0, 0.24) 94%, rgba(0, 0, 0, 0.06) 97.5%, transparent 99.5%),
     linear-gradient(180deg, transparent 0.5%, rgba(0, 0, 0, 0.1) 5%, rgba(0, 0, 0, 0.38) 10%, rgba(0, 0, 0, 0.75) 15%, #000 20%, #000 76%, rgba(0, 0, 0, 0.78) 82%, rgba(0, 0, 0, 0.42) 88%, rgba(0, 0, 0, 0.12) 94%, transparent 99.5%);
   mask-composite: intersect;
+}
+
+/* Carry the existing smoke past the wheel arches. */
+.hero-car-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: url("assets/bmw-hero.jpg") center / cover no-repeat;
+  mask-image:
+    radial-gradient(ellipse 17% 36% at 96% 68%, black 20%, transparent 100%),
+    radial-gradient(ellipse 20% 16% at 76% 81%, black, transparent),
+    radial-gradient(ellipse 12% 26% at 5% 73%, black, transparent);
+  mix-blend-mode: screen;
+  filter: blur(5px);
+  opacity: .32;
+  transform: scale(1.045) translateY(-2%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-car-stage::after {
+    animation: wheel-mist 7s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes wheel-mist {
+  from { opacity: .22; transform: scale(1.02); }
+  to { opacity: .39; transform: scale(1.075) translateY(-4%); }
 }
 
 .hero-car-stage img {
@@ -1464,4 +1493,26 @@ footer {
   .fl svg {
     animation: none;
   }
+}
+
+.hero-car-stage.hero-car-stage--square {
+  width: min(96vw, clamp(74vw, 100vh, 118vh), 1280px);
+  filter: none;
+  -webkit-mask-image: none;
+  mask-image: linear-gradient(90deg, transparent, #000 13%, #000 87%, transparent);
+}
+
+.hero-car-stage--square::after {
+  opacity: 0;
+  animation: none;
+}
+
+/* Blend the photo into the background along both sides. */
+.hero-bg:has(.hero-car-stage--square)::after {
+  content: none;
+}
+
+.hero-bg:has(.hero-car-stage--square) .hero-ambient {
+  filter: blur(44px) brightness(.53) saturate(.55);
+  object-position: center;
 }
