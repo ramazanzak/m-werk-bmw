@@ -64,14 +64,8 @@ body.delivery {margin:0;line-height:1.65}
 @media (max-width: 460px) {
   .delivery-actions {grid-template-columns: 1fr}
 }
-.delivery-floaters .fl {width:clamp(56px,8vw,128px);opacity:.21}
-.delivery-floaters svg {filter:blur(1px)}
-.delivery-floaters .fl:nth-child(1) {top:19%;left:auto;right:2%;--d:13s;--r:12deg}
-.delivery-floaters .fl:nth-child(2) {top:35%;left:-2%;--d:15s;--r:22deg}
-.delivery-floaters .fl:nth-child(3) {top:62%;left:auto;right:1%;--d:11s;--r:-14deg}
-.delivery-floaters .fl:nth-child(4) {top:80%;left:2%;--d:17s;--r:-20deg}
 @media (prefers-reduced-motion: reduce) {
-  .delivery-floaters svg {animation:none}
+  .delivery .fl svg {animation:none}
 }
 </style>
 </head>
@@ -112,15 +106,18 @@ body.delivery {margin:0;line-height:1.65}
       <path d="M100 100 L162 100 A62 62 0 0 1 100 162 Z" fill="#1f2924" />
       <circle cx="100" cy="100" r="62" fill="none" stroke="url(#goldRing)" stroke-width="2" />
     </symbol>
-<symbol id="p-gear" viewBox="0 0 100 100">
+<symbol id="p-rotor" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="44" fill="url(#partG)" />
+      <circle cx="50" cy="50" r="20" fill="#141414" />
+      <circle cx="50" cy="50" r="10" fill="#2b2b2b" />
+    </symbol>
+    <symbol id="p-nut" viewBox="0 0 100 100">
+      <path fill-rule="evenodd" fill="url(#partG)" d="M50 6 88 28v44L50 94 12 72V28Z M50 32a18 18 0 1 0 .01 0Z" />
+    </symbol>
+    <symbol id="p-gear" viewBox="0 0 100 100">
       <path fill-rule="evenodd" fill="url(#partG)" d="M44 4h12l2 12 9 4 10-7 8 8-7 10 4 9 12 2v12l-12 2-4 9 7 10-8 8-10-7-9 4-2 12H44l-2-12-9-4-10 7-8-8 7-10-4-9-12-2V44l12-2 4-9-7-10 8-8 10 7 9-4Z M50 34a16 16 0 1 0 .01 0Z" />
     </symbol></svg>
-<div class="floaters delivery-floaters" aria-hidden="true">
-  <div class="fl"><svg viewBox="0 0 200 200"><use href="#bmwbadge"/></svg></div>
-  <div class="fl"><svg viewBox="0 0 100 100"><use href="#p-gear"/></svg></div>
-  <div class="fl"><svg viewBox="0 0 100 100"><use href="#p-gear"/></svg></div>
-  <div class="fl"><svg viewBox="0 0 200 200"><use href="#bmwbadge"/></svg></div>
-</div>
+<div class="floaters" id="floaters" aria-hidden="true"></div>
 <main>
 <div class="delivery-hero"><div class="delivery-wrap">
 <h1 class="h1a">Доставка<br><span class="gold">и оплата</span></h1>
@@ -202,6 +199,40 @@ body.delivery {margin:0;line-height:1.65}
   addEventListener('scroll', updateMenu, { passive: true });
   addEventListener('resize', updateMenu);
   updateMenu();
+  const fl = document.getElementById('floaters');
+  const kinds = ['bmwbadge', 'p-rotor', 'p-nut', 'p-gear', 'bmwbadge', 'p-rotor', 'p-nut', 'p-gear'];
+  const items = kinds.map((k, i) => {
+    const d = document.createElement('div');
+    d.className = 'fl';
+    const size = 40 + ((i * 37) % 78);
+    const depth = 0.16 + ((i * 53) % 70) / 100;
+    d.style.width = d.style.height = `${size}px`;
+    d.style.left = `${(i * 41 + 8) % 90}%`;
+    d.style.opacity = (0.08 + depth * 0.18).toFixed(2);
+    const vb = k === 'bmwbadge' ? '0 0 200 200' : '0 0 100 100';
+    const blurPx = depth < 0.4 ? 3 : depth < 0.6 ? 1.2 : 0;
+    d.innerHTML = `<svg viewBox="${vb}" style="--d:${9 + (i % 6) * 1.7}s;--r:${((i * 47) % 60) - 30}deg;filter:blur(${blurPx}px) drop-shadow(0 10px 18px rgba(0,0,0,0.8))"><use href="#${k}"/></svg>`;
+    fl.appendChild(d);
+    return { el: d, depth, base: ((i * 29 + 11) % 100) / 100 };
+  });
+  const hero = document.querySelector('.delivery-hero');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let frame = 0;
+  function moveFloaters() {
+    frame = 0;
+    const height = innerHeight + 240;
+    const offset = reducedMotion.matches ? 0 : scrollY;
+    fl.style.opacity = hero.getBoundingClientRect().bottom < innerHeight * 1.1 ? 1 : 0;
+    items.forEach(({ el, depth, base }) => {
+      const position = (((base * height - offset * depth * 0.3) % height) + height) % height - 120;
+      el.style.transform = 'translate3d(0,' + position.toFixed(1) + 'px,0)';
+    });
+  }
+  addEventListener('scroll', () => {
+    if (!frame) frame = requestAnimationFrame(moveFloaters);
+  }, { passive: true });
+  addEventListener('resize', moveFloaters);
+  moveFloaters();
 </script>
 </body>
 </html>
