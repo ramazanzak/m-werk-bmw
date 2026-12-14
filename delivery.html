@@ -15,7 +15,7 @@ body.delivery {margin:0;line-height:1.65}
 .delivery .delivery-wrap {width:min(1120px,calc(100% - 40px));margin-inline:auto}
 .delivery .delivery-nav {display:flex;gap:12px 24px;flex-wrap:wrap;padding-block:18px}
 .delivery .delivery-nav a:first-child {margin-right:auto;font-weight:800}
-.delivery .delivery-hero {padding:clamp(64px,12vw,165px) 0 calc(clamp(64px,12vw,165px) + clamp(32px,7vh,76px));background:linear-gradient(90deg,#0b0b0b 12%,#0b0b0bdf 47%,#0b0b0b33),url('assets/bmw-hero.jpg') center / cover;border-block:1px solid #ffffff24}
+.delivery .delivery-hero {min-height:calc(100svh - var(--delivery-header-height, 96px));padding:clamp(64px,12vw,165px) 0;background:linear-gradient(90deg,#0b0b0b 12%,#0b0b0bdf 47%,#0b0b0b33),url('assets/bmw-hero.jpg') center / cover;border-block:1px solid #ffffff24}
 .delivery h2 {font-size:clamp(27px,5vw,47px);line-height:1.12;margin:0 0 22px}
 .delivery h3 {color:var(--goldl);margin:0 0 8px}
 .delivery p {max-width:65ch}
@@ -179,7 +179,13 @@ body.delivery {margin:0;line-height:1.65}
 </main>
 <footer class="delivery-wrap delivery-nav"><a href="index.html">M-Werk · Запчасти BMW</a><a href="#steps">К началу оформления</a></footer>
 <script>
-  const menu = document.querySelector('.delivery-header .seg');
+  const header = document.querySelector('.delivery-header');
+  const menu = header.querySelector('.seg');
+  function updateHeaderHeight() {
+    document.body.style.setProperty('--delivery-header-height', header.offsetHeight + 'px');
+  }
+  new ResizeObserver(updateHeaderHeight).observe(header);
+  updateHeaderHeight();
   const links = [...menu.querySelectorAll('a')];
   const indicator = menu.querySelector('.ind');
   function updateMenu() {
