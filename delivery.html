@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="styles.css?v=7">
 <style>
 body.delivery {margin:0;line-height:1.65}
-.delivery a {color:var(--goldl)}
+.delivery a:where(:not(.btn)) {color:var(--goldl)}
 .delivery main {overflow:hidden}
 .delivery .delivery-wrap {width:min(1120px,calc(100% - 40px));margin-inline:auto}
 .delivery .delivery-nav {display:flex;gap:12px 24px;flex-wrap:wrap;padding-block:18px}
@@ -24,9 +24,6 @@ body.delivery {margin:0;line-height:1.65}
 .delivery .delivery-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px}
 .delivery article,.delivery details,.delivery .delivery-panel {padding:22px;border:1px solid #ffffff24;border-radius:14px;background:#161616}
 .delivery article p {margin:0}
-.delivery .delivery-actions {display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
-.delivery .delivery-actions a {display:inline-flex;border:1px solid var(--goldl);border-radius:8px;padding:10px 16px;text-decoration:none}
-.delivery .delivery-actions a:first-child {background:var(--goldl);color:#151515;font-weight:700}
 .delivery details {margin-block:10px}
 .delivery summary {cursor:pointer;font-weight:700}
 .delivery ul {padding-left:1.2em}
@@ -55,6 +52,18 @@ body.delivery {margin:0;line-height:1.65}
 .delivery .delivery-hero .h1a {margin:0 0 20px}
 .delivery .delivery-hero .h1a .gold {color:var(--goldl)}
 .delivery .delivery-band > p {margin-bottom:22px}
+.delivery-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 420px;
+  margin-top: 22px;
+}
+.delivery-actions .btn {line-height: 1.5; text-align: center}
+.delivery-actions .btn-ghost:hover {border-color: rgba(255,255,255,.45)}
+@media (max-width: 460px) {
+  .delivery-actions {grid-template-columns: 1fr}
+}
 </style>
 </head>
 <body class="delivery">
@@ -73,7 +82,7 @@ body.delivery {margin:0;line-height:1.65}
 <div class="delivery-hero"><div class="delivery-wrap">
 <h1 class="h1a">Доставка<br><span class="gold">и оплата</span></h1>
 <p class="h1b">Как оформить заказ запчастей BMW, согласовать условия и проверить комплект при получении.</p>
-<div class="delivery-actions"><a class="btn" href="index.html#catalog">Открыть каталог</a><a class="btn" href="index.html#vin">Запросить подбор по VIN</a></div>
+<div class="delivery-actions"><a class="btn btn-gold" href="index.html#catalog">Открыть каталог</a><a class="btn btn-ghost" href="index.html#vin">Запросить подбор по VIN</a></div>
 </div></div>
 <section class="delivery-wrap delivery-band" id="steps">
 <div class="sec-h" data-ghost="ЗАКАЗ"><div class="num">ОФОРМЛЕНИЕ</div><h2>Как оформить <span class="gold">заказ</span></h2></div>
@@ -125,7 +134,7 @@ body.delivery {margin:0;line-height:1.65}
 <section class="delivery-wrap delivery-band">
 <div class="sec-h" data-ghost="VIN"><div class="num">ПОДБОР</div><h2>Подготовьте <span class="gold">запрос</span></h2></div>
 <p>Для подбора и расчёта отправьте VIN, название или артикул детали, количество и город получения. Если деталь уже снята, приложите фото маркировки.</p>
-<div class="delivery-actions"><a href="index.html#vin">Отправить запрос на подбор</a><a href="index.html#catalog">Перейти в каталог</a></div>
+<div class="delivery-actions"><a class="btn btn-gold" href="index.html#vin">Отправить запрос на подбор</a><a class="btn btn-ghost" href="index.html#catalog">Перейти в каталог</a></div>
 </section>
 </main>
 <footer class="delivery-wrap delivery-nav"><a href="index.html">M-Werk · Запчасти BMW</a><a href="#steps">К началу оформления</a></footer>
