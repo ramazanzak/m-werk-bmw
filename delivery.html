@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Доставка и оплата · M-Werk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css?v=7">
+<style>
+body.delivery {margin:0;line-height:1.65}
+.delivery a {color:var(--goldl)}
+.delivery main {overflow:hidden}
+.delivery .delivery-wrap {width:min(1120px,calc(100% - 40px));margin-inline:auto}
+.delivery .delivery-nav {display:flex;gap:12px 24px;flex-wrap:wrap;padding-block:18px}
+.delivery .delivery-nav a:first-child {margin-right:auto;font-weight:800}
+.delivery .delivery-hero {padding:clamp(64px,12vw,165px) 0;background:linear-gradient(90deg,#0b0b0b 12%,#0b0b0bdf 47%,#0b0b0b33),url('assets/bmw-hero.jpg') center / cover;border-block:1px solid #ffffff24}
+.delivery h1 {font-size:clamp(42px,8vw,104px);line-height:1;max-width:9ch;margin:0 0 20px}
+.delivery h2 {font-size:clamp(27px,5vw,47px);line-height:1.12;margin:0 0 22px}
+.delivery h3 {color:var(--goldl);margin:0 0 8px}
+.delivery p {max-width:65ch}
+.delivery .delivery-hero p {max-width:50ch}
+.delivery .delivery-band {padding-block:clamp(36px,7vw,86px);border-bottom:1px solid #ffffff24}
+.delivery .delivery-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px}
+.delivery article,.delivery details,.delivery .delivery-panel {padding:22px;border:1px solid #ffffff24;border-radius:14px;background:#161616}
+.delivery article p {margin:0}
+.delivery .delivery-actions {display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.delivery .delivery-actions a {display:inline-flex;border:1px solid var(--goldl);border-radius:8px;padding:10px 16px;text-decoration:none}
+.delivery .delivery-actions a:first-child {background:var(--goldl);color:#151515;font-weight:700}
+.delivery details {margin-block:10px}
+.delivery summary {cursor:pointer;font-weight:700}
+.delivery ul {padding-left:1.2em}
+.delivery li + li {margin-top:8px}
+.delivery figure {margin:0;overflow:hidden;border-radius:14px}
+.delivery figure img {display:block;width:100%;height:100%;min-height:250px;object-fit:cover}
+.delivery .order-layout {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:stretch}
+.delivery .order-photo img {min-height:300px}
+.delivery .order-steps {list-style:none;margin:0;padding:0 0 0 20px}
+.delivery .order-steps li {position:relative;border-left:1px solid var(--goldl)66;padding:0 0 22px 32px;margin:0}
+.delivery .order-steps li:last-child {padding-bottom:0;border-color:transparent}
+.delivery .order-number {position:absolute;top:0;left:-16px;display:grid;place-items:center;width:32px;height:32px;border:1px solid var(--goldl);border-radius:50%;background:#0b0b0b;color:var(--goldl);font-size:13px;font-weight:700}
+.delivery .order-steps h3 {margin:0 0 4px}
+.delivery .order-steps p {margin:0;color:#e1ded5}
+@media (max-width:700px) {
+  .delivery .order-layout {grid-template-columns:1fr}
+  .delivery .order-photo img {height:clamp(200px,55vw,350px);min-height:0}
+}
+.delivery .delivery-header {position:sticky;top:0}
+.delivery .delivery-header .brand {color:var(--text)}
+.delivery .seg a {color:var(--soft)}
+.delivery .seg a.on {color:#fff}
+.delivery .delivery-band {scroll-margin-top:120px;overflow:visible}
+.delivery .delivery-band .sec-h {padding-top:12px}
+.delivery .delivery-band .sec-h h2 {font-weight:300;margin:10px 0 0}
+.delivery .delivery-hero h1 {font-family:Montserrat,Inter,sans-serif;font-weight:300}
+.delivery .delivery-hero h1 .gold {font-weight:500}
+.delivery .delivery-band > p {margin-bottom:22px}
+</style>
+</head>
+<body class="delivery">
+<header class="solid delivery-header">
+<div class="top wrap">
+<a class="brand" href="index.html" aria-label="Главная M-Werk"><b>M-WERK</b><small>BMW · Запчасти</small></a>
+</div>
+<nav class="wrap" aria-label="Разделы страницы">
+<div class="seg">
+<span class="ind" aria-hidden="true"></span>
+<a href="#steps">Как купить</a><a href="#shipping">Доставка</a><a href="#payment">Оплата</a><a href="#faq">Вопросы</a>
+</div>
+</nav>
+</header>
+<main>
+<div class="delivery-hero"><div class="delivery-wrap">
+<h1>Доставка <span class="gold">и оплата</span></h1>
+<p>Как оформить заказ запчастей BMW, согласовать условия и проверить комплект при получении.</p>
+<div class="delivery-actions"><a href="index.html#catalog">Открыть каталог</a><a href="index.html#vin">Запросить подбор по VIN</a></div>
+</div></div>
+<section class="delivery-wrap delivery-band" id="steps">
+<div class="sec-h" data-ghost="ЗАКАЗ"><div class="num">ОФОРМЛЕНИЕ</div><h2>Как оформить <span class="gold">заказ</span></h2></div>
+<div class="order-layout">
+<figure class="order-photo"><img src="assets/part-brakes.jpg" alt="Тормозные компоненты BMW крупным планом" loading="lazy"></figure>
+<ol class="order-steps">
+<li><span class="order-number" aria-hidden="true">1</span><h3>Выберите деталь</h3><p>Найдите позицию в <a href="index.html#catalog">каталоге</a> или подготовьте фото и маркировку старой детали.</p></li>
+<li><span class="order-number" aria-hidden="true">2</span><h3>Проверьте совместимость</h3><p>Отправьте <a href="index.html#vin">VIN для подбора</a> и укажите, если автомобиль дорабатывали.</p></li>
+<li><span class="order-number" aria-hidden="true">3</span><h3>Согласуйте комплект</h3><p>Сверьте артикул, сторону установки, количество и крепёж.</p></li>
+<li><span class="order-number" aria-hidden="true">4</span><h3>Уточните получение</h3><p>Укажите город и согласуйте <a href="#shipping">способ доставки</a>, сроки и стоимость.</p></li>
+</ol>
+</div>
+</section>
+<section class="delivery-wrap delivery-band" id="shipping">
+<div class="sec-h" data-ghost="ДОСТАВКА"><div class="num">ДОСТАВКА</div><h2>Как <span class="gold">получить заказ</span></h2></div>
+<p>Доступные способы, стоимость и сроки уточняются при оформлении. Укажите город и габариты заказа, если они известны.</p>
+<div class="delivery-grid">
+<article><h3>Самовывоз</h3><p>Если доступен самовывоз, уточните адрес, часы выдачи и условия резерва. Для колёс и крупного обвеса проверьте, поместится ли комплект в машину.</p></article>
+<article><h3>Пункт выдачи</h3><p>Укажите удобный район или пункт выдачи. Уточните ограничения перевозчика по размерам и весу упаковки.</p></article>
+<article><h3>Доставка до адреса</h3><p>Если доступна адресная доставка, уточните интервал, возможность осмотра при курьере и условия подъёма тяжёлых деталей.</p></article>
+<article><h3>Деталь под заказ</h3><p>Согласуйте ориентир по сроку поставки, условия предоплаты и возможность отмены до подтверждения заказа.</p></article>
+</div>
+</section>
+<section class="delivery-wrap delivery-band" id="payment">
+<div class="sec-h" data-ghost="ОПЛАТА"><div class="num">ОПЛАТА</div><h2>Что проверить <span class="gold">перед оплатой</span></h2></div>
+<div class="delivery-grid">
+<div class="delivery-panel"><h3>Стоимость и комплект</h3><ul><li>Артикул, количество и цена каждой позиции.</li><li>Крепёж, расходники или датчики, если они нужны для установки.</li><li>Стоимость упаковки и доставки, если их считают отдельно.</li></ul></div>
+<div class="delivery-panel"><h3>Условия расчёта</h3><ul><li>Доступный способ оплаты и получатель платежа.</li><li>Размер предоплаты и срок внесения остатка, если заказ оплачивается по частям.</li><li>Документ об оплате и порядок обращения, если при получении возникнет вопрос.</li></ul></div>
+</div>
+</section>
+<section class="delivery-wrap delivery-band" id="receiving">
+<div class="sec-h" data-ghost="ОСМОТР"><div class="num">ПОЛУЧЕНИЕ</div><h2>Проверка <span class="gold">при получении</span></h2></div>
+<div class="delivery-grid">
+<div class="delivery-panel"><ul><li>Осмотрите упаковку. Если заметите вмятину, разрыв или следы вскрытия, сфотографируйте их.</li><li>Сверьте маркировку, количество и комплектность с согласованным заказом.</li><li>Проверьте поверхности, точки крепления и разъёмы. Если обнаружите расхождение, зафиксируйте его до установки.</li><li>Сохраните упаковку, фотографии и документы по заказу для обращения.</li></ul></div>
+<figure><img src="assets/part-wheel.jpg" alt="Колесо BMW" loading="lazy"></figure>
+</div>
+</section>
+<section class="delivery-wrap delivery-band" id="faq">
+<div class="sec-h" data-ghost="FAQ"><div class="num">ПОМОЩЬ</div><h2>Частые <span class="gold">вопросы</span></h2></div>
+<details><summary>Как узнать стоимость доставки?</summary><p>Укажите город, выбранные детали и предпочтительный способ получения. Для тяжёлых и крупногабаритных деталей расчёт зависит от размеров упаковки и веса.</p></details>
+<details><summary>Можно ли заказать деталь, которой нет в каталоге?</summary><p>Отправьте запрос через форму подбора. Приложите VIN, артикул или фото маркировки, чтобы можно было определить нужную позицию.</p></details>
+<details><summary>Почему нужен VIN, если я знаю кузов?</summary><p>Даже у автомобилей одного кузова детали могут зависеть от даты выпуска, двигателя и заводских опций. VIN помогает уточнить комплектацию. Доработки лучше описать отдельно.</p></details>
+<details><summary>Что делать, если маркировка стёрлась?</summary><p>Сделайте общий снимок детали и крупные фото разъёмов, креплений и места установки. Добавьте VIN и укажите, с какой стороны или оси снята деталь.</p></details>
+<details><summary>Как понять, что входит в комплект?</summary><p>Попросите перечислить позиции и количество. Например, для колёс уточните, входят ли шины, датчики и колпачки, а для тормозов — колодки и монтажный крепёж.</p></details>
+<details><summary>Можно ли отправить несколько позиций вместе?</summary><p>Перечислите все позиции в одной заявке. Уточните, доступны ли они одновременно и как совместная упаковка повлияет на срок и стоимость.</p></details>
+<details><summary>Что делать, если упаковка повреждена?</summary><p>Сфотографируйте упаковку и транспортную наклейку, зафиксируйте повреждение по правилам перевозчика и сообщите о нём при обращении по заказу.</p></details>
+<details><summary>Как уточнить условия возврата?</summary><p>До оплаты уточните порядок возврата для выбранной детали. Если вопрос возник после получения, подготовьте данные заказа, фото маркировки и описание причины обращения.</p></details>
+</section>
+<section class="delivery-wrap delivery-band">
+<div class="sec-h" data-ghost="VIN"><div class="num">ПОДБОР</div><h2>Подготовьте <span class="gold">запрос</span></h2></div>
+<p>Для подбора и расчёта отправьте VIN, название или артикул детали, количество и город получения. Если деталь уже снята, приложите фото маркировки.</p>
+<div class="delivery-actions"><a href="index.html#vin">Отправить запрос на подбор</a><a href="index.html#catalog">Перейти в каталог</a></div>
+</section>
+</main>
+<footer class="delivery-wrap delivery-nav"><a href="index.html">M-Werk · Запчасти BMW</a><a href="#steps">К началу оформления</a></footer>
+<script>
+  const menu = document.querySelector('.delivery-header .seg');
+  const links = [...menu.querySelectorAll('a')];
+  const indicator = menu.querySelector('.ind');
+  function updateMenu() {
+    const boundary = menu.getBoundingClientRect().bottom + 70;
+    const current = links.findLast((link) =>
+      document.getElementById(link.hash.slice(1)).getBoundingClientRect().top <= boundary
+    ) || links[0];
+    links.forEach((link) => {
+      link.classList.toggle('on', link === current);
+      if (link === current) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+    indicator.style.left = current.offsetLeft + 'px';
+    indicator.style.width = current.offsetWidth + 'px';
+    indicator.style.opacity = '1';
+  }
+  addEventListener('scroll', updateMenu, { passive: true });
+  addEventListener('resize', updateMenu);
+  updateMenu();
+</script>
+</body>
+</html>
