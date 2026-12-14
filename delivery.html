@@ -70,6 +70,18 @@ body.delivery {margin:0;line-height:1.65}
 @media (prefers-reduced-motion: reduce) {
   .delivery .fl svg {animation:none}
 }
+@media (prefers-reduced-motion: no-preference) {
+  .delivery-hero .h1a,
+  .delivery-hero .h1b,
+  .delivery-hero .delivery-actions {
+    opacity: 0;
+    transform: translateY(18px);
+    animation: up 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  }
+  .delivery-hero .h1a {animation-delay: 0.5s}
+  .delivery-hero .h1b {animation-delay: 0.75s}
+  .delivery-hero .delivery-actions {animation-delay: 0.95s}
+}
 </style>
 </head>
 <body class="delivery">
