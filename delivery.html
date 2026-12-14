@@ -11,7 +11,7 @@
 <style>
 body.delivery {margin:0;line-height:1.65}
 .delivery a:where(:not(.btn)) {color:var(--goldl)}
-.delivery main {overflow:hidden}
+.delivery main {overflow:clip}
 .delivery .delivery-wrap {width:min(1120px,calc(100% - 40px));margin-inline:auto}
 .delivery .delivery-nav {display:flex;gap:12px 24px;flex-wrap:wrap;padding-block:18px}
 .delivery .delivery-nav a:first-child {margin-right:auto;font-weight:800}
@@ -124,8 +124,19 @@ body.delivery {margin:0;line-height:1.65}
 <p class="h1b">Как оформить заказ запчастей BMW, согласовать условия и проверить комплект при получении.</p>
 <div class="delivery-actions"><a class="btn btn-gold" href="index.html#catalog">Каталог</a><a class="btn btn-ghost" href="index.html#vin">Подбор по VIN</a></div>
 </div></div>
+<section class="reveal" id="reveal" aria-hidden="true">
+      <div class="reveal-pin">
+        <img class="spot" src="assets/spot.jpg" alt="" />
+        <div class="ghost-big">BMW M</div>
+        <svg class="emblem" viewBox="0 0 200 200"><use href="#bmwbadge" /></svg>
+        <div class="reveal-txt">
+          <b>Оригинал · M Performance · Под заказ</b>
+          <span>Каждая деталь — под ваш VIN</span>
+        </div>
+      </div>
+    </section>
 <section class="delivery-wrap delivery-band" id="steps">
-<div class="sec-h" data-ghost="ЗАКАЗ"><div class="num">ОФОРМЛЕНИЕ</div><h2>Как оформить <span class="gold">заказ</span></h2></div>
+<div class="sec-h"><div class="num">ОФОРМЛЕНИЕ</div><h2>Как оформить <span class="gold">заказ</span></h2></div>
 <div class="order-layout">
 <figure class="order-photo"><img src="assets/part-brakes.jpg" alt="Тормозные компоненты BMW крупным планом" loading="lazy"></figure>
 <ol class="order-steps">
@@ -215,14 +226,20 @@ body.delivery {margin:0;line-height:1.65}
     fl.appendChild(d);
     return { el: d, depth, base: ((i * 29 + 11) % 100) / 100 };
   });
-  const hero = document.querySelector('.delivery-hero');
+  const reveal = document.getElementById('reveal');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let frame = 0;
   function moveFloaters() {
     frame = 0;
     const height = innerHeight + 240;
     const offset = reducedMotion.matches ? 0 : scrollY;
-    fl.style.opacity = hero.getBoundingClientRect().bottom < innerHeight * 1.1 ? 1 : 0;
+    const bounds = reveal.getBoundingClientRect();
+    if (bounds.bottom <= 0 || bounds.top >= innerHeight) {
+      reveal.classList.remove('is-shown');
+    } else if (bounds.top < innerHeight * 0.88 && bounds.bottom > innerHeight * 0.12) {
+      reveal.classList.add('is-shown');
+    }
+    fl.style.opacity = bounds.bottom < innerHeight * 1.1 ? 1 : 0;
     items.forEach(({ el, depth, base }) => {
       const position = (((base * height - offset * depth * 0.3) % height) + height) % height - 120;
       el.style.transform = 'translate3d(0,' + position.toFixed(1) + 'px,0)';
